@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio</title>
+<meta name="description" content="A bright, rainbow-coloured personal portfolio website with a hero, about section, project cards, photo gallery and contact form. It includes a built-in admin panel (password protected) to edit posts, upload gallery images, read contact messages and change site settings. Also known as a creative portfolio or personal site with a CMS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr" href="#work">Skip to work</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="logo-name"></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light or dark theme">Theme</button>
+      <button class="icon-btn" id="admin-btn" type="button">Admin</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Hello, I'm Ayodya Bandara</span>
+        <h1><span class="grad" id="hero-name"></span></h1>
+        <p class="role" id="hero-role"></p>
+        <p class="tag" id="hero-tag"></p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn sun" href="#contact">Say hello</a>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="b4"></div>
+        <div class="avatar" id="avatar"></div>
+        <div class="sticker s1" id="stk1"></div>
+        <div class="sticker s2" id="stk2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Skills"><div class="track" id="track"></div></div>
+
+  <section id="about"><div class="wrap">
+    <div class="sec-head"><h2>About me</h2><div class="bar"></div></div>
+    <div class="about-grid">
+      <div class="prose" id="about-text"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div></section>
+
+  <section id="work"><div class="wrap">
+    <div class="sec-head"><h2>Things I made</h2><div class="bar"></div></div>
+    <div class="cards" id="cards"></div>
+  </div></section>
+
+  <section id="gallery"><div class="wrap">
+    <div class="sec-head"><h2>Gallery</h2><div class="bar"></div></div>
+    <div class="gallery" id="gal"></div>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <div class="sec-head"><h2>Let's make something</h2><div class="bar"></div></div>
+    <div class="contact-grid">
+      <div class="prose">
+        <p>Got an idea, a project or just a question? Send a note and I'll write back.</p>
+        <div class="copyrow"><span>Email:ayodyabandara0092@gmail.com</span><code id="c-email"></code><button class="btn small" type="button" id="copy-email">Copy</button></div>
+        <p id="c-where" class="note"></p>
+      </div>
+      <form class="form" id="contact-form" novalidate>
+        <label class="f" for="cf-name">Your name<input type="text" id="cf-name" autocomplete="name"></label>
+        <label class="f" for="cf-email">Your email<input type="email" id="cf-email" autocomplete="email"></label>
+        <label class="f" for="cf-text">Message<textarea id="cf-text"></textarea></label>
+        <div id="cf-note" role="status"></div>
+        <div><button class="btn primary" type="submit">Send message</button></div>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span id="foot"></span>
+  <span>Made with every colour in the box.</span>
+</div></footer>
+
+<!-- admin overlay -->
+<div class="admin" id="admin" hidden role="dialog" aria-label="Admin panel">
+  <div class="ad-top"><div class="wrap">
+    <h2>Admin panel</h2>
+    <button class="btn small" type="button" data-act="closeadmin">View site</button>
+    <button class="btn small" type="button" data-act="logout" id="logout-btn" hidden>Log out</button>
+  </div></div>
+  <div class="wrap" id="admin-body"></div>
+</div>
+
+<div class="overlay" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true"><button class="x" type="button" id="modal-x" aria-label="Close">X</button><div id="modal-body"></div></div></div>
+<div class="overlay" id="confirm" hidden style="z-index:80"><div class="dialog" role="alertdialog" aria-modal="true" style="width:min(420px,100%);--c:var(--orange)"><p id="confirm-msg" style="font-weight:700;margin-bottom:1.2rem"></p><div class="copyrow"><button class="btn danger small" type="button" id="confirm-ok">Delete</button><button class="btn small" type="button" id="confirm-cancel">Cancel</button></div></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
